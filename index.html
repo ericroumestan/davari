@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davari - La musique du livre</title>
+<meta name="description" content="Les musiques du roman Davari, La voie de l'Océan, d'Eric Roumestan.">
+<style>
+  /* VOICE calme, une page de livre ; IDEA la table des musiques d'un roman ;
+     PICTURE les 39 numéros eux-mêmes ; COLOUR papier, encre, ocre de l'aube éthiopienne ;
+     TYPE serif de livre ; LAYOUT une colonne, grille de numéros, lecteur fixé en bas */
+  :root {
+    color-scheme: light dark;
+    --papier: #f4efe6; --encre: #2a241d; --doux: #7a6e60;
+    --trait: #ddd3c3; --ocre: #a5652a; --carte: #fbf8f2;
+  }
+  :root[data-theme=dark] {
+    --papier: #1b1814; --encre: #ece4d6; --doux: #a39684;
+    --trait: #3a342c; --ocre: #d9944f; --carte: #26211b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      --papier: #1b1814; --encre: #ece4d6; --doux: #a39684;
+      --trait: #3a342c; --ocre: #d9944f; --carte: #26211b;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--encre);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  main { max-width: 36rem; margin: 0 auto; padding: 3.5rem 1.25rem 9rem; }
+  header { text-align: center; margin-bottom: 2.2rem; }
+  .auteur {
+    font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--doux); margin: 0 0 .9rem;
+  }
+  h1 { font-weight: normal; font-size: 2.8rem; letter-spacing: .14em; margin: 0; line-height: 1.05; }
+  .sous-titre { font-style: italic; color: var(--doux); margin: .45rem 0 0; font-size: 1.1rem; }
+  .consigne {
+    font-size: 1rem;
+    border-top: 1px solid var(--trait);
+    border-bottom: 1px solid var(--trait);
+    padding: 1.1rem 0;
+    margin-bottom: 2rem;
+  }
+  .consigne p { margin: 0 0 .6rem; }
+  .consigne p:last-child { margin-bottom: 0; }
+
+  .grille {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+    gap: .75rem;
+  }
+  .grille li { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+  .num {
+    width: 3.4rem; height: 3.4rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--ocre);
+    background: transparent;
+    color: var(--ocre);
+    font: inherit; font-size: 1.15rem;
+    cursor: pointer;
+    display: grid; place-items: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .2s, color .2s;
+  }
+  .num:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+  li.joue .num, li.cible .num { background: var(--ocre); color: var(--papier); }
+  li.ecoute .num { border-style: dotted; }
+  .note { font-size: .72rem; color: var(--doux); height: 1em; }
+
+  footer { margin-top: 3rem; text-align: center; font-size: .82rem; color: var(--doux); }
+  footer p { margin: .3rem 0; }
+
+  .lecteur {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--carte);
+    border-top: 1px solid var(--trait);
+    padding: .8rem max(1.25rem, env(safe-area-inset-left)) calc(.8rem + env(safe-area-inset-bottom));
+    transform: translateY(110%);
+    transition: transform .25s;
+  }
+  .lecteur.visible { transform: none; }
+  .lecteur-in { max-width: 36rem; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+  .pause {
+    flex: 0 0 auto; width: 2.9rem; height: 2.9rem; border-radius: 50%;
+    border: 0; background: var(--ocre); color: var(--papier);
+    font-size: 1rem; cursor: pointer; display: grid; place-items: center;
+  }
+  .pause:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+  .lecteur-texte { flex: 1; }
+  .lecteur-titre { display: flex; justify-content: space-between; gap: .5rem; font-size: 1rem; }
+  .temps { color: var(--doux); font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .barre { height: 3px; background: var(--trait); margin-top: .45rem; border-radius: 2px; overflow: hidden; }
+  .barre span { display: block; height: 100%; width: 0; background: var(--ocre); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="auteur">Eric Roumestan</p>
+    <h1>DAVARI</h1>
+    <p class="sous-titre">La voie de l'Océan</p>
+  </header>
+
+  <section class="consigne">
+    <p>Quand vous rencontrez dans le livre le signe ♪ suivi d'un numéro, touchez ce numéro ici.</p>
+    <p>Le morceau joue une fois, puis il s'arrête. Gardez le volume de votre choix, et laissez le silence revenir quand il se tait.</p>
+  </section>
+
+  <ol class="grille" id="grille" aria-label="Les 39 musiques du livre"></ol>
+
+  <footer>
+    <p>Compositions et arrangements musicaux : Eric Roumestan, DJ Pabou, Snorri et Ran, Lars Matz.</p>
+    <p>© Eric Roumestan</p>
+  </footer>
+</main>
+
+<div class="lecteur" id="lecteur" aria-live="polite">
+  <div class="lecteur-in">
+    <button class="pause" id="pause" type="button" aria-label="Pause">❚❚</button>
+    <div class="lecteur-texte">
+      <div class="lecteur-titre"><span id="titre">♪ Davari</span><span class="temps" id="temps"></span></div>
+      <div class="barre"><span id="barre"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  // Les morceaux sont dans le dossier « musiques » : davari-01.mp3 à davari-39.mp3.
+  const TOTAL = 39;
+  const fichier = n => "musiques/davari-" + String(n).padStart(2, "0") + ".mp3";
+
+  const grille = document.getElementById("grille");
+  const lecteurBox = document.getElementById("lecteur");
+  const titre = document.getElementById("titre");
+  const temps = document.getElementById("temps");
+  const barre = document.getElementById("barre");
+  const pause = document.getElementById("pause");
+  const audio = new Audio();
+  audio.preload = "none";
+  let actif = null;
+  const items = [];
+
+  const minutes = s => {
+    if (!isFinite(s) || s < 0) return "";
+    s = Math.round(s);
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  };
+
+  function arreter() {
+    if (actif) actif.li.classList.remove("joue");
+    actif = null;
+    lecteurBox.classList.remove("visible");
+    barre.style.width = "0";
+    temps.textContent = "";
+  }
+
+  function jouer(it) {
+    if (actif === it) { basculer(); return; }
+    audio.pause();
+    if (actif) actif.li.classList.remove("joue");
+    document.querySelectorAll("li.cible").forEach(l => l.classList.remove("cible"));
+    actif = it;
+    it.li.classList.add("joue", "ecoute");
+    titre.textContent = "♪ Davari " + it.n;
+    temps.textContent = "";
+    barre.style.width = "0";
+    pause.textContent = "❚❚";
+    pause.setAttribute("aria-label", "Pause");
+    lecteurBox.classList.add("visible");
+    audio.src = fichier(it.n);
+    audio.play().catch(() => {});
+  }
+
+  function basculer() {
+    if (!actif) return;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+      pause.textContent = "❚❚"; pause.setAttribute("aria-label", "Pause");
+    } else {
+      audio.pause();
+      pause.textContent = "▶"; pause.setAttribute("aria-label", "Reprendre");
+    }
+  }
+
+  for (let n = 1; n <= TOTAL; n++) {
+    const li = document.createElement("li");
+    li.id = "davari-" + n;
+    const b = document.createElement("button");
+    b.className = "num";
+    b.type = "button";
+    b.textContent = n;
+    b.setAttribute("aria-label", "Écouter Davari " + n);
+    const note = document.createElement("span");
+    note.className = "note";
+    li.append(b, note);
+    grille.appendChild(li);
+    const it = { n, li, note };
+    items.push(it);
+    b.addEventListener("click", () => jouer(it));
+  }
+
+  pause.addEventListener("click", basculer);
+
+  audio.addEventListener("timeupdate", () => {
+    if (!actif || !audio.duration) return;
+    barre.style.width = (audio.currentTime / audio.duration * 100) + "%";
+    temps.textContent = minutes(audio.duration - audio.currentTime);
+  });
+  // Un morceau joue une fois, puis tout s'arrête : rien ne s'enchaîne.
+  audio.addEventListener("ended", arreter);
+  audio.addEventListener("error", () => {
+    if (!actif) return;
+    actif.note.textContent = "indisponible";
+    arreter();
+  });
+
+  // Un lien vers …/#davari-12 (depuis le PDF ou l'EPUB) amène au bon numéro.
+  function cibler() {
+    const m = /^#davari-(\d+)$/.exec(location.hash);
+    if (!m) return;
+    const it = items[Number(m[1]) - 1];
+    if (!it) return;
+    document.querySelectorAll("li.cible").forEach(l => l.classList.remove("cible"));
+    it.li.classList.add("cible");
+    it.li.scrollIntoView({ block: "center" });
+    it.li.querySelector("button").focus({ preventScroll: true });
+  }
+  cibler();
+  window.addEventListener("hashchange", cibler);
+}
+</script>
+</body>
+</html>
